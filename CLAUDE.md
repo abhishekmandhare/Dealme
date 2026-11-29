@@ -18,7 +18,6 @@ DealMe is a self-hosted platform that autonomously discovers Australian deals, t
 - `docs/PRODUCT.md` — product spec, use cases, principles
 - `docs/ARCHITECTURE.md` — C4 diagrams, pipeline flow, deployment
 - `docs/DATABASE.md` — schema, enums, indexes, ER diagram
-- `docs/IOS_APP.md` — iOS home-lab control app: phases, `/api/system/*` API, TrueNAS/Pi-hole setup
 
 ## Design Principles
 
@@ -80,8 +79,6 @@ cd deploy && docker compose build && docker compose up -d
 - **Hangfire uses in-memory storage**: schedules are wiped on every `dealme-api` restart. `Program.cs` re-registers them at boot. `AutomationController.PutConfig` also updates them when the user edits the schedule.
 - **EF Core migrations need Designer files**: creating a migration by hand? Write BOTH `xxx.cs` AND `xxx.Designer.cs` with the `[Migration("ID")]` attribute — otherwise EF won't discover it.
 - **`TaskCanceledException` during long runs**: long-running controller actions must use `CancellationToken.None` for the downstream HTTP call — otherwise a browser tab close kills the run. See `AutomationController.RunTask`.
-- **TrueNAS revokes API keys used over plain http**: `TRUENAS_URL` must be `https://` (self-signed is fine with `TRUENAS_VERIFY_TLS=false`). See `docs/IOS_APP.md`.
-- **Pi-hole v6 + chunked bodies**: send JSON with Content-Length (`StringContent`, not `JsonContent`) — see `PiholeClient`.
 - **nginx proxy timeout**: defaulted to 60s, which dies mid-run; `web/nginx.conf` bumps it to 20m for `/api/`.
 
 ## Testable pure logic lives in
@@ -89,7 +86,6 @@ cd deploy && docker compose build && docker compose up -d
 - `src/DealMe.Infrastructure/Services/AutomationMath.cs` — cron offset + stats delta math
 - `src/DealMe.Infrastructure/Adapters/PriceParser.cs` — price extraction from titles
 - `src/DealMe.Infrastructure/Services/QueryNormalizer.cs` — product query rewrites
-- `src/DealMe.Infrastructure/Services/HomeLab/HomeLabParsers.cs` — Pi-hole / TrueNAS JSON-RPC parsing
 
 Tests live in `tests/DealMe.Tests/` (xUnit). Internals are exposed via `InternalsVisibleTo` in `DealMe.Infrastructure.csproj`.
 
