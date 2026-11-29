@@ -77,6 +77,11 @@ public static class DependencyInjection
             c.Timeout = TimeSpan.FromMinutes(20);
         });
 
+        // Home-lab control surface (iOS app): Pi-hole + TrueNAS. Singletons — Pi-hole caches its session id.
+        services.AddHttpClient(nameof(Services.HomeLab.PiholeClient), c => c.Timeout = TimeSpan.FromSeconds(15));
+        services.AddSingleton<Services.HomeLab.PiholeClient>();
+        services.AddSingleton<Services.HomeLab.TrueNasClient>();
+
         services.AddHangfire(hf => hf.UseInMemoryStorage());
         services.AddHangfireServer();
 

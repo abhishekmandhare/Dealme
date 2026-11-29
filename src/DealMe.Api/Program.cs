@@ -48,6 +48,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.UseMiddleware<DealMe.Api.Auth.HomeLabApiKeyMiddleware>();
 app.UseHangfireDashboard("/hangfire");
 
 RecurringJob.AddOrUpdate<AdapterPollingJob>(
