@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1220"/><stop offset="1" stop-color="#1E293B"/></linearGradient>
+    <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#059669"/></linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- server stack -->
+  <g fill="#E2E8F0">
+    <rect x="210" y="230" width="520" height="130" rx="32"/>
+    <rect x="210" y="400" width="520" height="130" rx="32"/>
+    <rect x="210" y="570" width="400" height="130" rx="32"/>
+  </g>
+  <g fill="#64748B">
+    <rect x="270" y="280" width="200" height="30" rx="15"/><rect x="270" y="450" width="200" height="30" rx="15"/><rect x="270" y="620" width="160" height="30" rx="15"/>
+  </g>
+  <circle cx="660" cy="295" r="24" fill="#22C55E"/><circle cx="660" cy="465" r="24" fill="#22C55E"/>
+  <!-- shield -->
+  <path d="M700 520 L860 580 L860 700 C860 800 790 860 700 890 C610 860 540 800 540 700 L540 580 Z" fill="url(#sh)" stroke="#0B1220" stroke-width="28" stroke-linejoin="round"/>
+  <path d="M630 705 L685 760 L780 655" fill="none" stroke="#FFFFFF" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
